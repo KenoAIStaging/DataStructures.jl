@@ -15,8 +15,8 @@ mutable struct CircularBuffer{T} <: AbstractVector{T}
     buffer::Vector{T}
 
     function CircularBuffer{T}(f,len,buf) where {T}
-        f <= length(buf) || throw(ArgumentError("Value of 'first' must be inbounds of buffer"))
-        len <= length(buf) || throw(ArgumentError("Value of 'length' must be <= length of buffer"))
+        1 <= f <= length(buf) || throw(ArgumentError("Value of 'first' must be inbounds of buffer"))
+        0 <= len <= length(buf) || throw(ArgumentError("Value of 'length' must be >= 0 and <= length of buffer"))
         return new{T}(length(buf), f, len, buf)
     end
 

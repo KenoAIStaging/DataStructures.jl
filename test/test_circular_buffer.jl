@@ -54,6 +54,8 @@
         @testset "internal constructor" begin
             @test_throws ArgumentError CircularBuffer{Int64}(6,0,Vector{Int64}(undef,5))
             @test_throws ArgumentError CircularBuffer{Int64}(1,6,Vector{Int64}(undef,5))
+            @test_throws ArgumentError CircularBuffer{Int64}(0,0,Vector{Int64}(undef,5))
+            @test_throws ArgumentError CircularBuffer{Int64}(1,-1,Vector{Int64}(undef,5))
         end
         @testset "capacity only" begin
             cb = CircularBuffer(10)

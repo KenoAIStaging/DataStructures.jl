@@ -16,6 +16,7 @@ Starting from version 0.19.0, CHANGELOG.md is managed in a format that follows <
 ====================
 
 ## Fixed
+ - `CircularBuffer{T}(first, length, buffer)` now throws an `ArgumentError` for a `first` below 1 or a negative `length`. The next `push!` wrote out of bounds
  - # Fixed #1001: `empty` on a `DefaultDictBase` threw a `MethodError`
 
 [0.19.7]
