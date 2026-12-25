@@ -138,13 +138,16 @@ end
 Insert one or more items at the beginning of CircularBuffer
 and overwrite back if full.
 """
-function Base.pushfirst!(cb::CircularBuffer, data)
+function Base.pushfirst!(cb::CircularBuffer{T}, data) where T
+    # as in push!, convert before the buffer is changed
+    data_converted = convert(T, data)
+
     # if full, decrement and overwrite, otherwise pushfirst
     cb.first = (cb.first == 1 ? cb.capacity : cb.first - 1)
     if length(cb) < cb.capacity
         cb.length += 1
     end
-    @inbounds cb.buffer[cb.first] = data
+    @inbounds cb.buffer[cb.first] = data_converted
     return cb
 end
 

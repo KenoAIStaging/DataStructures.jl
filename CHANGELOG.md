@@ -16,6 +16,7 @@ Starting from version 0.19.0, CHANGELOG.md is managed in a format that follows <
 ====================
 
 ## Fixed
+ - `pushfirst!(cb::CircularBuffer, data)` no longer changes the buffer if `data` can't be converted
  - # Fixed #1001: `empty` on a `DefaultDictBase` threw a `MethodError`
 
 [0.19.7]

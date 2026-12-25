@@ -172,6 +172,13 @@
         @test size(cb) == (0,)
         push!(cb, 1.0)
         @test size(cb) == (1,)
+        @test_throws InexactError pushfirst!(cb, 1.5)
+        @test cb == [1]
+        pushfirst!(cb, 2.0)
+        @test cb == [2, 1]
+        cb = CircularBuffer{Int}(1:3)  # a full one
+        @test_throws InexactError pushfirst!(cb, 1.5)
+        @test cb == 1:3
     end
 
     @testset "resize!" begin
