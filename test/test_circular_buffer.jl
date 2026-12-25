@@ -52,6 +52,8 @@
 
     @testset "other constructors" begin
         @testset "internal constructor" begin
+            @test_throws MethodError CircularBuffer{Int64}(1,0,5)  # an integer is not a buffer
+            @test capacity(CircularBuffer{Int64}(Int32(1),Int32(0),Vector{Int64}(undef,5))) == 5
             @test_throws ArgumentError CircularBuffer{Int64}(6,0,Vector{Int64}(undef,5))
             @test_throws ArgumentError CircularBuffer{Int64}(1,6,Vector{Int64}(undef,5))
         end
