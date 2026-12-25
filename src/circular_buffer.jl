@@ -254,10 +254,11 @@ end
 """
     resize!(cb::CircularBuffer, n)
 
-Resize CircularBuffer to the maximum capacity of n elements.
+Resize CircularBuffer to the maximum capacity of n elements. n must be positive.
 If n is smaller than the current buffer length, the first n elements will be retained.
 """
 function Base.resize!(cb::CircularBuffer, n::Integer)
+    n > 0 || throw(ArgumentError("capacity of a CircularBuffer must be positive, got $n"))
     if n != capacity(cb)
         buf_new = Vector{eltype(cb)}(undef, n)
         len_new = min(length(cb), n)

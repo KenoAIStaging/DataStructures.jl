@@ -219,5 +219,14 @@
             append!(cb, 11:20)
             @test cb == 6:20
         end
+        @testset "capacity 0 is refused, as in the constructors" begin
+            @test_throws ArgumentError CircularBuffer{Int}(0)
+            cb = CircularBuffer{Int}(3)
+            @test_throws ArgumentError resize!(cb, length(cb))
+            push!(cb, 1)
+            @test_throws ArgumentError resize!(cb, 0)
+            @test_throws ArgumentError resize!(cb, -1)
+            @test cb == [1] && capacity(cb) == 3
+        end
     end
 end
